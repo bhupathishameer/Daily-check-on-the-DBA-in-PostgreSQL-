@@ -1,0 +1,29 @@
+select count(*), usename, state from pg_stat_activity group by state, usename;
+→ Shows the number of connections grouped by user and connection state.
+
+select current_setting('max_connections') ..., count(1) current_connections ...
+→ Compares the current number of connections with the maximum allowed.
+
+select datname, numbackends, deadlocks, temp_files from pg_stat_database;
+→ Displays backend connection count, deadlocks, and temporary files for each database.
+
+select * from pg_stat_activity where state = 'active';
+→ Lists all active database sessions.
+
+select * from pg_stat_activity where state = 'idle';
+→ Lists sessions that are connected but not doing any work.
+
+select * from pg_stat_activity where (state = 'idle in transaction') and xact_start is not null;
+→ Finds idle-in-transaction sessions, which can cause locks or bloat.
+
+select * from pg_stat_activity where waiting = 'true';
+→ Shows sessions waiting for a lock (older PostgreSQL versions).
+
+select * from pg_stat_activity where query not like '<%';
+→ Filters out idle or background queries to see active user queries.
+
+select state, count(*) from pg_stat_activity group by state;
+→ Gives a count of connections in each state (active, idle, etc.).
+
+select pid as process_id, usename, ..., state_change from pg_stat_activity;
+→ Detailed view of all current sessions with their states and when it last changed.
